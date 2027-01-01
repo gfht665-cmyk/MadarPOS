@@ -4,263 +4,310 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MadarPOS v2.2 — برنامج الكاشير وتسيير المحلات والسوبيريت والخضارين في الجزائر</title>
-  <meta name="description" content="برنامج MadarPOS الجزائري لإدارة السوبيريت، المواد الغذائية، والخضارين. يعمل بدون إنترنت على Windows 7/10/11، يدعم الميزان الإلكتروني، الكودبار، تقارير الرقابة، مع دعم ميداني مباشر في مدينة تلمسان ونقل البيانات عن بُعد لكامل الـ 58 ولاية." />
+  <meta name="description" content="برنامج MadarPOS الجزائري للسوبيرات، المواد الغذائية والخضارين. يعمل بدون إنترنت على Windows 7/10/11، بيع بالوزن والمبلغ (200 دج طماطم)، كودبار، تقارير الرقابة، دعم ميداني مباشر بتلمسان ونقل بيانات عن بُعد." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1120;
-      --bg-soft: #111827;
-      --card: #162033;
-      --card-border: rgba(148, 163, 184, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --emerald: #10b981;
-      --emerald-dark: #059669;
-      --emerald-glow: rgba(16, 185, 129, 0.22);
+      --bg: #ffffff;
+      --bg-soft: #f6f9fc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
       --amber: #f59e0b;
-      --sky: #38bdf8;
+      --amber-soft: #fffbeb;
+      --wa: #16a34a;
       --radius: 18px;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 24px 60px rgba(4, 120, 87, 0.16);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-      background: radial-gradient(1200px 600px at 80% -10%, rgba(16,185,129,0.16), transparent 60%),
-                  radial-gradient(900px 500px at 10% 10%, rgba(56,189,248,0.10), transparent 55%),
-                  var(--bg);
-      color: var(--text);
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.65;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     html[dir="ltr"] body { font-family: 'Inter', 'Segoe UI', sans-serif; }
     a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; }
     .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Announcement Strip */
+    .top-bar {
+      background: #064e3b; color: #ecfdf5; font-size: 0.86rem; font-weight: 700;
+      text-align: center; padding: 8px 14px;
+    }
+    .top-bar span { color: #fde047; }
 
     /* Navbar */
     .nav {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; min-height: 70px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.35rem; }
-    .brand-badge {
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 70px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.35rem; color: var(--ink); }
+    .brand-icon {
       width: 40px; height: 40px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--emerald), #047857);
-      display: grid; place-items: center; font-weight: 900; color: #fff;
-      box-shadow: 0 6px 18px var(--emerald-glow);
+      background: linear-gradient(135deg, var(--emerald), #065f46);
+      color: #fff; display: grid; place-items: center; font-weight: 900;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
     }
     .brand small {
-      font-size: 0.72rem; font-weight: 700; color: var(--emerald);
-      background: rgba(16,185,129,0.14); padding: 2px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; color: var(--emerald-dark);
+      background: var(--emerald-soft); border: 1px solid #a7f3d0;
+      padding: 2px 8px; border-radius: 999px;
     }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-weight: 700; font-size: 0.95rem; color: #cbd5e1; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-weight: 700; font-size: 0.95rem; color: var(--muted); }
     .nav-links a:hover { color: var(--emerald); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .lang-btn {
-      background: rgba(255,255,255,0.07); color: #fff; border: 1px solid var(--card-border);
-      padding: 7px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; font-family: inherit;
-      transition: .2s;
+      background: var(--bg-soft); color: var(--ink); border: 1px solid var(--line);
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 800; font-family: inherit;
     }
-    .lang-btn:hover { background: rgba(255,255,255,0.14); }
+    .lang-btn:hover { background: #e2e8f0; }
+
+    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 0.98rem;
+      padding: 13px 22px; border-radius: 12px; font-weight: 800; font-size: 0.98rem;
       cursor: pointer; border: none; transition: transform .18s, box-shadow .18s, background .18s;
-      font-family: inherit;
+      font-family: inherit; white-space: normal; text-align: center;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-primary {
       background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
-      color: #fff; box-shadow: 0 10px 26px var(--emerald-glow);
+      color: #fff; box-shadow: 0 10px 24px rgba(5, 150, 105, 0.28);
     }
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #25d366, #128c7e);
-      color: #fff; box-shadow: 0 10px 26px rgba(37, 211, 102, 0.25);
+    .btn-primary:hover { box-shadow: 0 14px 30px rgba(5, 150, 105, 0.36); }
+    .btn-wa {
+      background: #16a34a; color: #fff; box-shadow: 0 10px 24px rgba(22, 163, 74, 0.24);
     }
+    .btn-wa:hover { background: #15803d; }
     .btn-outline {
-      background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.18);
+      background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1;
     }
-    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+    .btn-outline:hover { border-color: var(--emerald); color: var(--emerald-dark); background: var(--emerald-soft); }
 
     /* Hero */
-    .hero { padding: 56px 0 44px; }
-    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 38px; align-items: center; }
-    .pill {
+    .hero {
+      padding: 52px 0 58px;
+      background:
+        radial-gradient(900px 460px at 85% -10%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(700px 380px at 10% 0%, rgba(245, 158, 11, 0.08), transparent 55%),
+        linear-gradient(180deg, #ffffff 0%, #f6f9fc 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 40px; align-items: center; }
+    .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35);
-      color: #6ee7b7; font-weight: 700; font-size: 0.88rem; margin-bottom: 16px;
+      background: var(--emerald-soft); color: var(--emerald-dark);
+      border: 1px solid #a7f3d0; padding: 6px 14px; border-radius: 999px;
+      font-weight: 800; font-size: 0.88rem; margin-bottom: 16px;
     }
     .hero h1 {
-      font-size: clamp(2rem, 3.6vw, 3.05rem); line-height: 1.24; font-weight: 900; margin-bottom: 16px;
+      font-size: clamp(2rem, 3.6vw, 3.05rem); line-height: 1.22; font-weight: 900;
+      color: var(--ink); margin-bottom: 16px;
     }
     .hero h1 span { color: var(--emerald); }
-    .hero p.lead { color: #cbd5e1; font-size: 1.08rem; margin-bottom: 24px; max-width: 580px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .hero p.lead { color: var(--muted); font-size: 1.07rem; margin-bottom: 24px; max-width: 575px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
     .lite-note { font-size: 0.88rem; color: var(--muted); margin-bottom: 22px; }
-    .lite-note a { color: var(--sky); text-decoration: underline; font-weight: 700; }
-    .trust-strip { display: flex; flex-wrap: wrap; gap: 10px; }
+    .lite-note a { color: var(--emerald-dark); text-decoration: underline; font-weight: 800; }
+    .trust-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 540px; }
     .trust-chip {
-      background: rgba(255,255,255,0.05); border: 1px solid var(--card-border);
-      padding: 7px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; color: #e2e8f0;
+      background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 9px 12px; font-size: 0.86rem; font-weight: 800; color: var(--ink);
+      box-shadow: var(--shadow-sm);
     }
-    .hero-visual {
-      background: linear-gradient(160deg, rgba(16,185,129,0.15), rgba(15,23,42,0.9));
-      border: 1px solid rgba(16,185,129,0.32);
-      border-radius: 22px; padding: 14px; box-shadow: var(--shadow);
+
+    /* App Window Mockup */
+    .mockup {
+      background: #0f172a; border-radius: 20px; padding: 12px;
+      box-shadow: var(--shadow-lg); border: 1px solid rgba(15, 23, 42, 0.14);
+      position: relative;
     }
-    .hero-visual img {
-      width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);
+    .mockup-bar { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px 10px; color: #94a3b8; font-size: 0.78rem; font-weight: 700; }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .mockup img { width: 100%; border-radius: 12px; display: block; background: #fff; }
+    .float-tag {
+      position: absolute; bottom: -16px; inset-inline-start: 22px;
+      background: #fff; color: var(--ink); border: 2px solid var(--emerald);
+      padding: 8px 16px; border-radius: 14px; font-weight: 900; font-size: 0.88rem;
+      box-shadow: var(--shadow-md);
     }
-    .hero-caption {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      margin-top: 12px; padding: 0 6px; font-size: 0.86rem; color: #cbd5e1;
-    }
-    .hero-caption strong { color: var(--amber); }
+    .float-tag b { color: var(--emerald-dark); }
 
     /* Sections */
-    section { padding: 60px 0; }
-    .section-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
-    .section-head h2 { font-size: clamp(1.6rem, 2.7vw, 2.25rem); font-weight: 900; margin-bottom: 10px; }
+    section { padding: 66px 0; }
+    .band-soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+    .section-eyebrow {
+      display: inline-block; font-size: 0.82rem; font-weight: 900; color: var(--emerald-dark);
+      background: var(--emerald-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .section-head h2 { font-size: clamp(1.65rem, 2.7vw, 2.25rem); font-weight: 900; margin-bottom: 10px; color: var(--ink); }
     .section-head p { color: var(--muted); font-size: 1.02rem; }
 
-    /* Services Spotlight (Tlemcen + Product Entry + Remote Migration) */
-    .services-section {
-      background: linear-gradient(180deg, rgba(16,185,129,0.08), rgba(15,23,42,0.2));
-      border-top: 1px solid rgba(16,185,129,0.22);
-      border-bottom: 1px solid rgba(16,185,129,0.22);
-    }
+    /* Services Cards */
     .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .service-card {
-      background: var(--card); border: 1px solid rgba(16,185,129,0.28);
+      background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--emerald);
       border-radius: var(--radius); padding: 26px 22px; display: flex; flex-direction: column;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.24); position: relative; overflow: hidden;
+      box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s;
     }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .service-card.amber-top { border-top-color: var(--amber); }
     .service-tag {
-      display: inline-block; align-self: flex-start; font-size: 0.78rem; font-weight: 800;
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
-      background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35);
+      display: inline-block; align-self: flex-start; font-size: 0.78rem; font-weight: 900;
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 12px;
+      background: var(--amber-soft); color: #b45309; border: 1px solid #fde68a;
     }
-    .service-card h3 { font-size: 1.22rem; font-weight: 800; margin-bottom: 10px; }
-    .service-card p { color: #cbd5e1; font-size: 0.94rem; margin-bottom: 18px; flex: 1; }
-    .service-list { list-style: none; margin-bottom: 20px; font-size: 0.9rem; color: #e2e8f0; }
+    .service-card h3 { font-size: 1.2rem; font-weight: 900; margin-bottom: 8px; }
+    .service-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; flex: 1; }
+    .service-list { list-style: none; margin-bottom: 20px; font-size: 0.9rem; color: var(--ink); font-weight: 600; }
     .service-list li { margin-bottom: 6px; }
 
     /* Features */
     .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .feature-card {
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: var(--radius); padding: 22px; transition: border-color .2s, transform .2s;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow-sm); transition: border-color .2s, transform .2s;
     }
-    .feature-card:hover { border-color: rgba(16,185,129,0.45); transform: translateY(-3px); }
+    .feature-card:hover { border-color: var(--emerald); transform: translateY(-3px); }
     .f-icon {
-      width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
-      background: rgba(16,185,129,0.15); font-size: 1.4rem; margin-bottom: 14px;
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--emerald-soft); font-size: 1.45rem; margin-bottom: 14px;
     }
-    .feature-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 900; margin-bottom: 8px; }
     .feature-card p { color: var(--muted); font-size: 0.93rem; }
 
-    /* Screenshots Gallery */
-    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+    /* Gallery */
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
     .tab-btn {
-      background: var(--card); color: #cbd5e1; border: 1px solid var(--card-border);
-      padding: 10px 16px; border-radius: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
-      transition: .2s;
+      background: #fff; color: var(--muted); border: 1.5px solid var(--line);
+      padding: 9px 15px; border-radius: 12px; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; font-family: inherit; transition: .18s;
     }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--emerald); color: #fff; border-color: var(--emerald);
-    }
+    .tab-btn.active, .tab-btn:hover { background: var(--emerald); color: #fff; border-color: var(--emerald); }
     .gallery-frame {
-      background: var(--card); border: 1px solid var(--card-border); border-radius: 20px;
-      padding: 14px; box-shadow: var(--shadow); max-width: 980px; margin: 0 auto;
+      background: #fff; border: 1px solid var(--line); border-radius: 20px;
+      padding: 14px; box-shadow: var(--shadow-md); max-width: 960px; margin: 0 auto;
     }
-    .gallery-frame img { width: 100%; border-radius: 12px; display: block; }
-    .gallery-cap { text-align: center; margin-top: 12px; color: #e2e8f0; font-weight: 700; font-size: 0.98rem; }
+    .gallery-frame img { width: 100%; border-radius: 12px; display: block; border: 1px solid #f1f5f9; }
+    .gallery-cap { text-align: center; margin-top: 12px; color: var(--ink); font-weight: 800; font-size: 0.98rem; }
 
     /* Pricing */
     .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
     .price-card {
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column;
-      position: relative;
+      background: #fff; border: 1.5px solid var(--line); border-radius: 22px;
+      padding: 28px 24px; display: flex; flex-direction: column; position: relative;
+      box-shadow: var(--shadow-sm);
     }
     .price-card.popular {
-      border: 2px solid var(--emerald);
-      background: linear-gradient(180deg, rgba(16,185,129,0.12), var(--card) 55%);
-      box-shadow: 0 18px 46px rgba(16,185,129,0.18);
+      border: 2.5px solid var(--emerald);
+      box-shadow: 0 20px 48px rgba(5, 150, 105, 0.16);
+      transform: translateY(-4px);
+    }
+    .price-card.lifetime {
+      border: 2px solid var(--amber);
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 34%);
     }
     .pop-badge {
-      position: absolute; top: -13px; inset-inline-end: 20px;
-      background: var(--amber); color: #111827; font-weight: 900; font-size: 0.78rem;
-      padding: 4px 12px; border-radius: 999px;
+      position: absolute; top: -14px; inset-inline-end: 20px;
+      background: var(--emerald); color: #fff; font-weight: 900; font-size: 0.8rem;
+      padding: 5px 14px; border-radius: 999px;
     }
-    .price-card h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
-    .price-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
-    .price-val { font-size: 2.25rem; font-weight: 900; color: #fff; margin-bottom: 18px; }
-    .price-val span { font-size: 0.95rem; font-weight: 700; color: var(--emerald); }
+    .pop-badge.gold { background: var(--amber); color: #111827; }
+    .price-card h3 { font-size: 1.28rem; font-weight: 900; margin-bottom: 6px; }
+    .price-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; min-height: 44px; }
+    .price-val { font-size: 2.35rem; font-weight: 900; color: var(--ink); line-height: 1.1; }
+    .price-val span { font-size: 0.98rem; font-weight: 800; color: var(--emerald-dark); }
+    .centime-note {
+      display: inline-block; margin: 6px 0 18px; font-size: 0.85rem; font-weight: 800;
+      color: #b45309; background: var(--amber-soft); border: 1px solid #fde68a;
+      padding: 3px 10px; border-radius: 8px; align-self: flex-start;
+    }
     .price-list { list-style: none; margin-bottom: 24px; flex: 1; }
-    .price-list li { padding: 6px 0; font-size: 0.93rem; color: #e2e8f0; border-bottom: 1px dashed rgba(148,163,184,0.14); }
+    .price-list li { padding: 7px 0; font-size: 0.93rem; color: var(--ink); font-weight: 600; border-bottom: 1px dashed var(--line); }
     .payment-bar {
-      margin-top: 26px; background: rgba(255,255,255,0.04); border: 1px solid var(--card-border);
-      border-radius: 16px; padding: 18px 22px; text-align: center; color: #cbd5e1; font-size: 0.95rem;
+      margin-top: 28px; background: #fff; border: 1.5px solid #a7f3d0;
+      border-radius: 16px; padding: 18px 22px; text-align: center; color: var(--ink); font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
     }
-    .payment-bar strong { color: #6ee7b7; }
+    .payment-bar strong { color: var(--emerald-dark); }
 
-    /* YouTube Section */
+    /* YouTube Lite Facade */
     .yt-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: start; }
-    .yt-embed {
-      position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
-      border-radius: 18px; border: 1px solid var(--card-border); background: #000;
-      box-shadow: var(--shadow);
+    .yt-stage {
+      position: relative; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden;
+      background: #0f172a; box-shadow: var(--shadow-md); cursor: pointer;
     }
-    .yt-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .ep-list { display: flex; flex-direction: column; gap: 10px; }
+    .yt-stage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+    .yt-stage:hover img { transform: scale(1.02); }
+    .yt-play {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 78px; height: 56px; border-radius: 16px; background: rgba(239, 68, 68, 0.95);
+      display: grid; place-items: center; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      border: 3px solid #fff;
+    }
+    .yt-play::after {
+      content: ""; width: 0; height: 0; margin-left: 5px;
+      border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-left: 20px solid #fff;
+    }
+    .yt-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .ep-list { display: flex; flex-direction: column; gap: 9px; }
     .ep-item {
       display: flex; align-items: center; gap: 12px; padding: 11px 14px;
-      background: var(--card); border: 1px solid var(--card-border); border-radius: 12px;
-      transition: .2s;
+      background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      cursor: pointer; transition: .18s; text-align: start; font-family: inherit; width: 100%;
     }
-    .ep-item:hover { border-color: var(--emerald); background: rgba(16,185,129,0.1); }
+    .ep-item:hover, .ep-item.active { border-color: var(--emerald); background: var(--emerald-soft); }
     .ep-num {
-      min-width: 34px; height: 34px; border-radius: 10px; background: rgba(16,185,129,0.18);
-      color: #6ee7b7; display: grid; place-items: center; font-weight: 900; font-size: 0.9rem;
+      min-width: 34px; height: 34px; border-radius: 10px; background: var(--emerald-soft);
+      color: var(--emerald-dark); display: grid; place-items: center; font-weight: 900; font-size: 0.9rem;
     }
-    .ep-title { font-weight: 700; font-size: 0.9rem; color: #f1f5f9; }
+    .ep-item.active .ep-num { background: var(--emerald); color: #fff; }
+    .ep-title { font-weight: 800; font-size: 0.89rem; color: var(--ink); }
 
     /* Reseller Strip */
     .reseller-box {
-      background: linear-gradient(135deg, rgba(245,158,11,0.14), rgba(16,185,129,0.12));
-      border: 1px solid rgba(245,158,11,0.35); border-radius: 22px;
-      padding: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+      color: #fff; border-radius: 22px; padding: 34px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      box-shadow: var(--shadow-md);
     }
     .reseller-box h3 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
-    .reseller-box p { color: #cbd5e1; max-width: 680px; }
+    .reseller-box p { color: #cbd5e1; max-width: 660px; }
 
     /* FAQ */
     .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     details.faq-item {
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 14px; padding: 16px 20px;
+      background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
     }
-    details.faq-item summary { font-weight: 800; cursor: pointer; font-size: 1rem; list-style: none; }
-    details.faq-item p { color: #cbd5e1; margin-top: 10px; font-size: 0.94rem; }
+    details.faq-item summary { font-weight: 800; cursor: pointer; font-size: 1rem; list-style: none; color: var(--ink); }
+    details.faq-item p { color: var(--muted); margin-top: 10px; font-size: 0.94rem; }
 
     /* Footer & Floating WhatsApp */
     footer {
-      border-top: 1px solid var(--card-border); padding: 32px 0 90px; text-align: center; color: var(--muted); font-size: 0.9rem;
+      background: #0f172a; color: #94a3b8; padding: 34px 0 92px; text-align: center; font-size: 0.92rem;
     }
+    footer a { color: #6ee7b7; font-weight: 800; }
     .float-wa {
-      position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 60;
-      background: #25d366; color: #fff; padding: 13px 20px; border-radius: 999px;
-      font-weight: 900; box-shadow: 0 12px 30px rgba(37,211,102,0.4);
+      position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 60;
+      background: #16a34a; color: #fff; padding: 13px 20px; border-radius: 999px;
+      font-weight: 900; box-shadow: 0 12px 30px rgba(22, 163, 74, 0.4);
       display: flex; align-items: center; gap: 8px;
     }
 
@@ -268,30 +315,32 @@
       .hero-grid, .services-grid, .features-grid, .pricing-grid, .yt-layout { grid-template-columns: 1fr; }
       .hero-grid > *, .services-grid > *, .features-grid > *, .pricing-grid > *, .yt-layout > * { min-width: 0; max-width: 100%; }
       .nav-links { display: none; }
-      .hero { padding-top: 28px; }
+      .price-card.popular { transform: none; }
+      .float-tag { position: static; margin-top: 10px; display: inline-block; }
     }
     @media (max-width: 520px) {
       .container { padding: 0 14px; }
-      .brand { font-size: 1.1rem; gap: 7px; }
-      .brand-badge { width: 32px; height: 32px; font-size: 0.95rem; }
+      .brand { font-size: 1.12rem; gap: 7px; }
+      .brand-icon { width: 32px; height: 32px; font-size: 0.95rem; }
       .brand small { display: none; }
-      .nav-actions { gap: 6px; }
       .nav-actions .btn, .lang-btn { padding: 7px 10px; font-size: 0.82rem; }
-      .btn { white-space: normal; text-align: center; }
       .hero-ctas .btn { width: 100%; }
-      .pill { font-size: 0.78rem; padding: 6px 11px; }
-      .hero h1 { font-size: 1.75rem; }
-      .reseller-box { padding: 20px; }
+      .trust-strip { grid-template-columns: 1fr; }
+      .reseller-box { padding: 22px; }
     }
   </style>
 </head>
 <body>
 
+  <div class="top-bar" data-i18n="top_bar">
+    🇩🇿 عرض الإطلاق في الجزائر: باقة 3 سنوات بـ <span>6,000 دج</span> ومدى الحياة بـ <span>7,800 دج</span> فقط — مع دعم ميداني مباشر بتلمسان!
+  </div>
+
   <!-- NAVBAR -->
   <nav class="nav">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <div class="brand-badge">M</div>
+        <div class="brand-icon">M</div>
         <span>MadarPOS</span>
         <small>v2.2</small>
       </a>
@@ -313,21 +362,21 @@
   <header class="hero" id="top">
     <div class="container hero-grid">
       <div>
-        <div class="pill" data-i18n="hero_pill">🇩🇿 مصمّم خصيصاً للسوبيرات، المواد الغذائية والخضارين في الجزائر</div>
-        <h1 data-i18n="hero_title">برنامج الكاشير والمخزون <span>الأسرع والأبسط</span> لمحلك — بدون إنترنت!</h1>
+        <div class="hero-badge" data-i18n="hero_pill">🏪 مصمّم للسوبيرات، المواد الغذائية والخضارين في الجزائر 🇩🇿</div>
+        <h1 data-i18n="hero_title">أسرع برنامج كاشير ومخزون لمحلك — <span>يعمل 100% بدون إنترنت!</span></h1>
         <p class="lead" data-i18n="hero_lead">
-          يعمل بثبات على Windows 7 و 10 و 11 بدون إنترنت. يدعم بيع الخضر بالوزن والمبلغ (200 دج طماطم)، الباركود، الوحدات الفرعية، صافي الربح اليومي، وتقارير أعوان الرقابة — مع <strong>دعم ميداني مباشر في مدينة تلمسان</strong> ونقل بيانات عن بُعد لكامل الـ 58 ولاية.
+          يعمل بثبات حتى على حواسيب <strong>Windows 7 و 10 و 11</strong> بدون إنترنت. يدعم بيع الخضر بالوزن وبالمبلغ (200 دج طماطم)، الكودبار، الوحدات الفرعية، صافي الربح اليومي، وتقارير أعوان الرقابة — مع <strong>دعم ميداني مباشر في مدينة تلمسان</strong> ونقل بيانات عن بُعد لكل الـ 58 ولاية.
         </p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="https://github.com/gfht665-cmyk/MadarPOS/releases/download/v2.2.0/MadarPOS_Setup_Full_Offline_v2.2.exe" data-i18n="cta_full">
-            ⬇️ تحميل النسخة الكاملة بدون إنترنت (Win 7/10/11)
+            ⬇️ تحميل النسخة الكاملة (Win 7/10/11)
           </a>
-          <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/213553378562?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A3%D9%88%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20MadarPOS" data-i18n="cta_wa">
-            💬 تواصل معنا على واتساب
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/213553378562?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A3%D9%88%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20MadarPOS" data-i18n="cta_wa">
+            💬 واتساب: <span dir="ltr" style="unicode-bidi:isolate;">0553 37 85 62</span>
           </a>
         </div>
         <div class="lite-note" data-i18n="lite_note">
-          تملك Windows 10 أو 11 وتريد تحميلاً سريعاً (4.6 MB)؟
+          تملك Windows 10 أو 11 وتريد تحميلاً فورياً (4.6 MB)؟
           <a href="https://github.com/gfht665-cmyk/MadarPOS/releases/download/v2.2.0/MadarPOS_Setup_Lite_v2.2.exe">حمّل النسخة الخفيفة Lite من هنا</a>
         </div>
         <div class="trust-strip">
@@ -338,26 +387,28 @@
         </div>
       </div>
 
-      <div class="hero-visual">
-        <img src="assets/ep02_pos_produce.png" alt="واجهة نقطة البيع والميزان في برنامج MadarPOS" />
-        <div class="hero-caption">
-          <span data-i18n="hero_cap">واجهة نقطة البيع بملء الشاشة — حساب الوزن والمبلغ تلقائياً</span>
-          <strong>AR / FR / EN</strong>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></div>
+          <span>MadarPOS v2.2 — AR / FR / EN</span>
         </div>
+        <img src="assets_webp/ep02_pos_change.webp" width="1100" height="550" fetchpriority="high" decoding="async" alt="واجهة نقطة البيع وحساب الصرف في MadarPOS" />
+        <div class="float-tag" data-i18n="hero_cap">⚡ <b>200 دج طماطم</b> = 1.818 كغ + حساب الصرف تلقائياً!</div>
       </div>
     </div>
   </header>
 
-  <!-- DEDICATED COMMERCIAL SERVICES (TLEMCEN + PRODUCT ENTRY + REMOTE MIGRATION) -->
-  <section class="services-section" id="services">
+  <!-- SIGNATURE SERVICES -->
+  <section id="services">
     <div class="container">
       <div class="section-head">
+        <span class="section-eyebrow" data-i18n="srv_eye">مرافقة حقيقية للتجار</span>
         <h2 data-i18n="srv_head">خدماتنا المرافقة لضمان انطلاقتك من اليوم الأول 🚀</h2>
         <p data-i18n="srv_sub">لا نبيعك برنامجاً ونتركك وحدك — نرافقك ميدانياً في تلمسان وعن بُعد في كل ولايات الجزائر حتى تبدأ البيع براحة بال.</p>
       </div>
 
       <div class="services-grid">
-        <div class="service-card">
+        <div class="service-card amber-top">
           <span class="service-tag" data-i18n="srv1_tag">📍 خاص بمدينة تلمسان</span>
           <h3 data-i18n="srv1_title">الدعم المباشر الميداني داخل محلك</h3>
           <p data-i18n="srv1_desc">للمحلات المتواجدة داخل مدينة تلمسان، نتنقل إليك مباشرة لتهيئة كل شيء داخل محلك دون أن تضيع دقيقة من وقتك.</p>
@@ -390,8 +441,33 @@
             <li data-i18n="srv3_li2">✔ عبر AnyDesk أو RustDesk بسرعة وأمام عينيك</li>
             <li data-i18n="srv3_li3">✔ نسخة احتياطية آمنة قبل النقل بدون توقف عملك</li>
           </ul>
-          <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/213553378562?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D9%82%D8%AF%D9%8A%D9%85%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D9%82%D9%84%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%8A%20%D8%A5%D9%84%D9%89%20MadarPOS%20%D8%B9%D9%86%20%D8%A8%D8%B9%D8%AF" data-i18n="srv3_btn">انقل بياناتك الآن عن بُعد</a>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/213553378562?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D9%82%D8%AF%D9%8A%D9%85%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D9%82%D9%84%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%8A%20%D8%A5%D9%84%D9%89%20MadarPOS%20%D8%B9%D9%86%20%D8%A8%D8%B9%D8%AF" data-i18n="srv3_btn">انقل بياناتك الآن عن بُعد</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ULTRA-FAST WEBP GALLERY -->
+  <section id="screens" class="band-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="scr_eye">صور حقيقية سريعة التحميل</span>
+        <h2 data-i18n="scr_head">استكشف واجهة MadarPOS قبل التحميل</h2>
+        <p data-i18n="scr_sub">واجهة واضحة وسريعة، تدعم شاشات اللمس والحواسيب العادية بالعربية والفرنسية والإنجليزية.</p>
+      </div>
+      <div class="tabs" id="screenTabs">
+        <button class="tab-btn active" data-img="assets_webp/ep02_pos_produce.webp" data-cap-ar="نقطة البيع بملء الشاشة — قائمة الخضر والبيع بالمبلغ (200 دج طماطم)" data-cap-fr="Caisse plein écran — Fruits & Légumes au poids et au montant (200 DA)">⚖️ الميزان والخضر</button>
+        <button class="tab-btn" data-img="assets_webp/ep02_pos_change.webp" data-cap-ar="حساب الصرف الذكي للزبون والإرجاع السريع [F11]" data-cap-fr="Calcul automatique de la monnaie à rendre et retour rapide [F11]">💵 الصرف السريع</button>
+        <button class="tab-btn" data-img="assets_webp/ep01_dashboard.webp" data-cap-ar="لوحة التحكم — المبيعات، صافي الربح، ديون الزبائن وصندوق المال" data-cap-fr="Tableau de bord — Ventes, bénéfice net, crédits clients et caisse">📈 لوحة التحكم</button>
+        <button class="tab-btn" data-img="assets_webp/ep03_inventory.webp" data-cap-ar="المخزن والسلع — استيراد Excel، الجرد وتقارير أعوان الرقابة" data-cap-fr="Stock & Produits — Import Excel, inventaire et rapports de contrôle">📦 المخزن والرقابة</button>
+        <button class="tab-btn" data-img="assets_webp/ep04_debts.webp" data-cap-ar="إدارة ديون الزبائن (الكريدي) ونقاط الوفاء والموردين" data-cap-fr="Gestion des crédits clients, points de fidélité et fournisseurs">💳 الديون والوفاء</button>
+        <button class="tab-btn" data-img="assets_webp/ep05_reports.webp" data-cap-ar="التقارير المالية الشاملة — تقرير نهاية اليوم (Rapport Z) وتحليل الربحية ABC" data-cap-fr="Rapports financiers — Rapport Z journalier et analyse ABC">📊 التقارير Z</button>
+        <button class="tab-btn" data-img="assets_webp/ep06_settings.webp" data-cap-ar="الإعدادات — إيقاف الطباعة التلقائية، البيع بالسالب ونسخ USB" data-cap-fr="Paramètres — Impression optionnelle, vente à découvert et sauvegarde USB">⚙️ الطباعة والإعدادات</button>
+        <button class="tab-btn" data-img="assets_webp/ep07_shift_license.webp" data-cap-ar="غلق الوردية اليومية ومطابقة الصندوق التلقائية" data-cap-fr="Clôture de caisse et rapprochement automatique du tiroir">🔒 غلق الوردية</button>
+      </div>
+      <div class="gallery-frame">
+        <img id="galleryImg" src="assets_webp/ep02_pos_produce.webp" loading="lazy" decoding="async" alt="لقطة شاشة من برنامج MadarPOS" />
+        <div class="gallery-cap" id="galleryCap">نقطة البيع بملء الشاشة — قائمة الخضر والبيع بالمبلغ (200 دج طماطم)</div>
       </div>
     </div>
   </section>
@@ -400,8 +476,9 @@
   <section id="features">
     <div class="container">
       <div class="section-head">
-        <h2 data-i18n="feat_head">كل ما يحتاجه التاجر الجزائري — بدون تعقيد</h2>
-        <p data-i18n="feat_sub">ميزات عملية صُممت لحل المشاكل الحقيقية اليومية في محلات المواد الغذائية والسوبيريت والخضارين.</p>
+        <span class="section-eyebrow" data-i18n="feat_eye">مصمّم لواقع السوق الجزائري</span>
+        <h2 data-i18n="feat_head">كل ما يحتاجه التاجر — بدون تعقيد</h2>
+        <p data-i18n="feat_sub">ميزات عملية صُممت لحل المشاكل اليومية الحقيقية في السوبيرات ومحلات المواد الغذائية والخضارين.</p>
       </div>
       <div class="features-grid">
         <div class="feature-card">
@@ -438,41 +515,21 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE SCREENSHOTS -->
-  <section id="screens" style="padding-top:20px;">
+  <!-- PRICING (EXACT NEW ALGERIAN PRICES: 4500 / 6000 / 7800 DA) -->
+  <section id="pricing" class="band-soft">
     <div class="container">
       <div class="section-head">
-        <h2 data-i18n="scr_head">شاهد واجهة MadarPOS الحقيقية</h2>
-        <p data-i18n="scr_sub">واجهة نظيفة، سريعة، تدعم شاشات اللمس والحواسيب العادية باللغات العربية والفرنسية والإنجليزية.</p>
-      </div>
-      <div class="tabs" id="screenTabs">
-        <button class="tab-btn active" data-img="assets/ep02_pos_produce.png" data-cap-ar="نقطة البيع بملء الشاشة — قائمة الخضر والبيع بالمبلغ (200 دج طماطم)" data-cap-fr="Caisse plein écran — Fruits & Légumes au poids et au montant (200 DA)">⚖️ الميزان ونقطة البيع</button>
-        <button class="tab-btn" data-img="assets/ep02_pos_change.png" data-cap-ar="حساب الصرف الذكي للزبون والإرجاع السريع [F11]" data-cap-fr="Calcul automatique de la monnaie à rendre et retour rapide [F11]">💵 الصرف السريع</button>
-        <button class="tab-btn" data-img="assets/ep01_dashboard.png" data-cap-ar="لوحة التحكم — المبيعات، صافي الربح، ديون الزبائن وصندوق المال" data-cap-fr="Tableau de bord — Ventes, bénéfice net, crédits clients et caisse">📈 لوحة التحكم</button>
-        <button class="tab-btn" data-img="assets/ep03_inventory.png" data-cap-ar="المخزن والسلع — استيراد Excel، الجرد وتقارير أعوان الرقابة" data-cap-fr="Stock & Produits — Import Excel, inventaire et rapports de contrôle">📦 المخزن والرقابة</button>
-        <button class="tab-btn" data-img="assets/ep05_reports.png" data-cap-ar="التقارير المالية الشاملة — تقرير نهاية اليوم (Rapport Z) وتحليل الربحية ABC" data-cap-fr="Rapports financiers — Rapport Z journalier et analyse ABC">📊 التقارير المالية</button>
-        <button class="tab-btn" data-img="assets/ep07_shift_license.png" data-cap-ar="غلق الوردية اليومية ومطابقة الصندوق التلقائية" data-cap-fr="Clôture de caisse et rapprochement automatique du tiroir">🔒 غلق الوردية</button>
-      </div>
-      <div class="gallery-frame">
-        <img id="galleryImg" src="assets/ep02_pos_produce.png" alt="لقطة شاشة من برنامج MadarPOS" />
-        <div class="gallery-cap" id="galleryCap">نقطة البيع بملء الشاشة — قائمة الخضر والبيع بالمبلغ (200 دج طماطم)</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section id="pricing">
-    <div class="container">
-      <div class="section-head">
-        <h2 data-i18n="prc_head">باقات واضحة ومناسبة لكل المحلات في الجزائر</h2>
+        <span class="section-eyebrow" data-i18n="prc_eye">أسعار مدروسة للتجار في الجزائر</span>
+        <h2 data-i18n="prc_head">باقات واضحة ومناسبة لكل المحلات</h2>
         <p data-i18n="prc_sub">جرّب البرنامج مجاناً أولاً، وعندما يعجبك فعّله بمفتاح رسمي خلال دقيقة عبر BaridiMob أو CCP.</p>
       </div>
 
       <div class="pricing-grid">
         <div class="price-card">
           <h3 data-i18n="p1_name">الباقة السنوية</h3>
-          <div class="price-sub" data-i18n="p1_sub">مناسبة للمحلات الصغيرة وبداية التجربة التجارية</div>
+          <div class="price-sub" data-i18n="p1_sub">مناسبة للمحلات الصغيرة وبداية العمل بالبرنامج</div>
           <div class="price-val">4,500 <span data-i18n="p1_unit">دج / سنة</span></div>
+          <div class="centime-note" data-i18n="p1_cent">450 ألف سنتيم</div>
           <ul class="price-list">
             <li data-i18n="p_all_feat">✔ جميع ميزات البرنامج مفتوحة 100%</li>
             <li data-i18n="p_offline">✔ يعمل بدون إنترنت (Win 7 / 10 / 11)</li>
@@ -485,28 +542,31 @@
         <div class="price-card popular">
           <div class="pop-badge" data-i18n="p2_badge">الأكثر طلباً ⭐</div>
           <h3 data-i18n="p2_name">باقة 3 سنوات</h3>
-          <div class="price-sub" data-i18n="p2_sub">أفضل قيمة وتوفير 3,500 دج + تثبيت عن بُعد مجاني</div>
-          <div class="price-val">10,000 <span data-i18n="p2_unit">دج / 3 سنوات</span></div>
+          <div class="price-sub" data-i18n="p2_sub">أفضل قيمة وتوفير كبير + تثبيت عن بُعد مجاني</div>
+          <div class="price-val">6,000 <span data-i18n="p2_unit">دج / 3 سنوات</span></div>
+          <div class="centime-note" data-i18n="p2_cent">600 ألف سنتيم (توفير 7,500 دج!)</div>
           <ul class="price-list">
             <li data-i18n="p_all_feat">✔ جميع ميزات البرنامج مفتوحة 100%</li>
             <li data-i18n="p2_bonus">✔ تثبيت وضبط الطابعة والكودبار عن بُعد مجاناً 🎁</li>
             <li data-i18n="p_updates">✔ تحديثات الإصدار 2.x ودعم أولوية عبر واتساب</li>
-            <li data-i18n="p2_save">✔ توفير ~30% مقارنة بالاشتراك السنوي</li>
+            <li data-i18n="p2_save">✔ أقل من 2,000 دج للسنة الواحدة!</li>
           </ul>
-          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/213553378562?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%B3%D9%86%D9%88%D8%A7%D8%AA%20(10000%20%D8%AF%D8%AC)%20%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20MadarPOS" data-i18n="p2_btn">اختر باقة 3 سنوات</a>
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/213553378562?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%B3%D9%86%D9%88%D8%A7%D8%AA%20(6000%20%D8%AF%D8%AC)%20%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20MadarPOS" data-i18n="p2_btn">اختر باقة 3 سنوات</a>
         </div>
 
-        <div class="price-card">
+        <div class="price-card lifetime">
+          <div class="pop-badge gold" data-i18n="p3_badge">أفضل صفقة 👑</div>
           <h3 data-i18n="p3_name">باقة مدى الحياة (20 سنة)</h3>
-          <div class="price-sub" data-i18n="p3_sub">ادفع مرة واحدة فقط وارتَح من التجديد السنوي (لجهاز واحد)</div>
-          <div class="price-val">18,000 <span data-i18n="p3_unit">دج / مرة واحدة</span></div>
+          <div class="price-sub" data-i18n="p3_sub">ادفع مرة واحدة فقط وارتَح من التجديد نهائياً (لجهاز واحد)</div>
+          <div class="price-val">7,800 <span data-i18n="p3_unit">دج / مرة واحدة</span></div>
+          <div class="centime-note" data-i18n="p3_cent">780 ألف سنتيم فقط</div>
           <ul class="price-list">
             <li data-i18n="p_all_feat">✔ جميع ميزات البرنامج مفتوحة 100%</li>
             <li data-i18n="p2_bonus">✔ تثبيت وضبط الطابعة والكودبار عن بُعد مجاناً 🎁</li>
             <li data-i18n="p3_mig">✔ أولوية في خدمة نقل البيانات وإدخال السلع</li>
             <li data-i18n="p3_once">✔ بدون أي اشتراكات أو مصاريف سنوية لاحقاً</li>
           </ul>
-          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/213553378562?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%85%D8%AF%D9%89%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9%20(18000%20%D8%AF%D8%AC)%20%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20MadarPOS" data-i18n="p_btn">اطلب التفعيل عبر واتساب</a>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/213553378562?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%85%D8%AF%D9%89%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9%20(7800%20%D8%AF%D8%AC)%20%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20MadarPOS" data-i18n="p3_btn">احصل على مدى الحياة</a>
         </div>
       </div>
 
@@ -518,30 +578,32 @@
     </div>
   </section>
 
-  <!-- YOUTUBE TUTORIALS -->
+  <!-- YOUTUBE LITE FACADE -->
   <section id="videos">
     <div class="container">
       <div class="section-head">
+        <span class="section-eyebrow" data-i18n="vid_eye">شرح كامل بالصوت والصورة</span>
         <h2 data-i18n="vid_head">سلسلة الشرح الكاملة على يوتيوب (7 حلقات)</h2>
-        <p data-i18n="vid_sub">شاهد كيف يعمل البرنامج خطوة بخطوة قبل التحميل — شرح واضح باللغة العربية لكل شاشات MadarPOS.</p>
+        <p data-i18n="vid_sub">اضغط على أي حلقة لمشاهدتها فوراً — شرح واضح باللغة العربية لكل شاشات MadarPOS.</p>
       </div>
       <div class="yt-layout">
         <div>
-          <div class="yt-embed">
-            <iframe src="https://www.youtube.com/embed/Mtk3o9_zSzA" title="شرح نقطة البيع والميزان في MadarPOS" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <div class="yt-stage" id="ytStage" data-vid="Mtk3o9_zSzA" role="button" tabindex="0" aria-label="تشغيل فيديو الشرح">
+            <img src="assets_webp/yt_poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="شرح نقطة البيع والميزان في MadarPOS" />
+            <div class="yt-play"></div>
           </div>
           <div style="margin-top:14px; text-align:center;">
             <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.youtube.com/@MadarPOS" data-i18n="yt_all">▶️ زيارة قناة MadarPOS الرسمية على يوتيوب</a>
           </div>
         </div>
-        <div class="ep-list">
-          <a class="ep-item" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=KVJEwluHGBo"><div class="ep-num">01</div><div class="ep-title">التشغيل الأول، تسجيل الدخول، لوحة التحكم والترخيص</div></a>
-          <a class="ep-item" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mtk3o9_zSzA"><div class="ep-num">02</div><div class="ep-title">نقطة البيع، بيع الخضر بالوزن والمبلغ، الكودبار والإرجاع</div></a>
-          <a class="ep-item" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=hVD2wijH8XY"><div class="ep-num">03</div><div class="ep-title">المخزن والسلع، المستودع الخلفي، الاستيراد وتقارير الرقابة</div></a>
-          <a class="ep-item" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5M_0hARev1c"><div class="ep-num">04</div><div class="ep-title">المشتريات والموردون + الديون (الكريدي) ونقاط الوفاء</div></a>
-          <a class="ep-item" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=H_F5-TEn1YQ"><div class="ep-num">05</div><div class="ep-title">سجل المبيعات والتقارير والتحليلات المالية (Rapport Z &amp; ABC)</div></a>
-          <a class="ep-item" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YaNaW-GrQA0"><div class="ep-num">06</div><div class="ep-title">الإعدادات، التحكم في الطباعة، البيع بالسالب والمستخدمون</div></a>
-          <a class="ep-item" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=PpO9RyjVNkg"><div class="ep-num">07</div><div class="ep-title">غلق الوردية اليومية، مطابقة الصندوق والأمان</div></a>
+        <div class="ep-list" id="epList">
+          <button type="button" class="ep-item" data-vid="KVJEwluHGBo"><div class="ep-num">01</div><div class="ep-title">التشغيل الأول، تسجيل الدخول، لوحة التحكم والترخيص</div></button>
+          <button type="button" class="ep-item active" data-vid="Mtk3o9_zSzA"><div class="ep-num">02</div><div class="ep-title">نقطة البيع، بيع الخضر بالوزن والمبلغ، الكودبار والإرجاع</div></button>
+          <button type="button" class="ep-item" data-vid="hVD2wijH8XY"><div class="ep-num">03</div><div class="ep-title">المخزن والسلع، المستودع الخلفي، الاستيراد وتقارير الرقابة</div></button>
+          <button type="button" class="ep-item" data-vid="5M_0hARev1c"><div class="ep-num">04</div><div class="ep-title">المشتريات والموردون + الديون (الكريدي) ونقاط الوفاء</div></button>
+          <button type="button" class="ep-item" data-vid="H_F5-TEn1YQ"><div class="ep-num">05</div><div class="ep-title">سجل المبيعات والتقارير والتحليلات المالية (Rapport Z &amp; ABC)</div></button>
+          <button type="button" class="ep-item" data-vid="YaNaW-GrQA0"><div class="ep-num">06</div><div class="ep-title">الإعدادات، التحكم في الطباعة، البيع بالسالب والمستخدمون</div></button>
+          <button type="button" class="ep-item" data-vid="PpO9RyjVNkg"><div class="ep-num">07</div><div class="ep-title">غلق الوردية اليومية، مطابقة الصندوق والأمان</div></button>
         </div>
       </div>
     </div>
@@ -553,7 +615,7 @@
       <div class="reseller-box">
         <div>
           <h3 data-i18n="res_t">🤝 تبيع معدات الكاشير أو تعمل في صيانة الحواسيب؟ كن موزّعاً معتمداً!</h3>
-          <p data-i18n="res_d">احصل على عمولة تصل إلى 35% على كل ترخيص تبيعه لزبائنك في ولايتك، مع معرف بائع خاص بك داخل البرنامج وتفعيل فوري عبر واتساب.</p>
+          <p data-i18n="res_d">احصل على عمولة مجزية تصل إلى 35% على كل ترخيص تبيعه لزبائنك في ولايتك، مع معرف بائع خاص بك داخل البرنامج وتفعيل فوري عبر واتساب.</p>
         </div>
         <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/213553378562?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%83%D9%85%D9%88%D8%B2%D8%B9%20%D9%85%D8%B9%D8%AA%D9%85%D8%AF%20%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20MadarPOS" data-i18n="res_btn">انضم لشبكة الموزعين</a>
       </div>
@@ -561,7 +623,7 @@
   </section>
 
   <!-- FAQ -->
-  <section id="faq">
+  <section id="faq" class="band-soft">
     <div class="container">
       <div class="section-head">
         <h2 data-i18n="faq_head">الأسئلة الشائعة</h2>
@@ -589,77 +651,78 @@
 
   <footer>
     <div class="container">
-      <p>© 2026 MadarPOS — نظام نقاط البيع وتسيير المحلات التجارية في الجزائر 🇩🇿 | واتساب الدعم والمبيعات: <a href="https://wa.me/213553378562" style="color:#6ee7b7;font-weight:700;">+213 553 37 85 62</a></p>
+      <p>© 2027 MadarPOS — نظام نقاط البيع وتسيير المحلات التجارية في الجزائر 🇩🇿 | واتساب الدعم والمبيعات: <a href="https://wa.me/213553378562" dir="ltr" style="unicode-bidi:isolate;">+213 553 37 85 62</a></p>
     </div>
   </footer>
 
   <a class="float-wa" target="_blank" rel="noopener" href="https://wa.me/213553378562?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20MadarPOS">
-    💬 <span data-i18n="float_wa">واتساب مباشر</span>
+    💬 <span data-i18n="float_wa">واتساب: <span dir="ltr" style="unicode-bidi:isolate;">0553 37 85 62</span></span>
   </a>
 
   <script>
     const translations = {
       fr: {
+        top_bar: "🇩🇿 Offre de lancement en Algérie : Pack 3 ans à <span>6 000 DA</span> et À vie à <span>7 800 DA</span> — Support sur site à Tlemcen !",
         nav_services: "Services", nav_features: "Fonctionnalités", nav_screens: "Captures", nav_pricing: "Tarifs", nav_videos: "Tutoriels", nav_dl: "Télécharger",
-        hero_pill: "🇩🇿 Conçu pour les supérettes, alimentations générales & primeurs en Algérie",
-        hero_title: "Le logiciel de caisse <span>le plus rapide et simple</span> — 100% Hors-ligne !",
-        hero_lead: "Compatible Windows 7, 10 & 11 sans Internet. Vente au poids et au montant (200 DA tomates), code-barres, sous-unités, bénéfice net réel et rapports d'inspection — avec <strong>support sur site à Tlemcen</strong> et migration à distance dans les 58 wilayas.",
-        cta_full: "⬇️ Télécharger Version Complète Hors-ligne (Win 7/10/11)",
-        cta_wa: "💬 Contacter sur WhatsApp",
-        lite_note: 'Vous êtes sur Windows 10/11 et voulez un téléchargement rapide (4,6 Mo) ? <a href="https://github.com/gfht665-cmyk/MadarPOS/releases/download/v2.2.0/MadarPOS_Setup_Lite_v2.2.exe">Télécharger la version Lite ici</a>',
+        hero_pill: "🏪 Conçu pour les supérettes, alimentations & primeurs en Algérie 🇩🇿",
+        hero_title: "Le logiciel de caisse le plus rapide — <span>100% Hors-ligne !</span>",
+        hero_lead: "Compatible <strong>Windows 7, 10 & 11</strong> sans Internet. Vente au poids et au montant (200 DA tomates), code-barres, sous-unités, bénéfice net réel et rapports d'inspection — avec <strong>support direct à Tlemcen</strong> et migration à distance dans les 58 wilayas.",
+        cta_full: "⬇️ Version Complète Hors-ligne (Win 7/10/11)",
+        cta_wa: '💬 WhatsApp : <span dir="ltr" style="unicode-bidi:isolate;">0553 37 85 62</span>',
+        lite_note: 'Sur Windows 10/11 et pressé (4,6 Mo) ? <a href="https://github.com/gfht665-cmyk/MadarPOS/releases/download/v2.2.0/MadarPOS_Setup_Lite_v2.2.exe">Télécharger la version Lite ici</a>',
         chip_1: "✅ 100% Hors-ligne", chip_2: "⚖️ Vente au poids & au montant", chip_3: "📍 Support direct — Tlemcen", chip_4: "🔄 Migration à distance (58 wilayas)",
-        hero_cap: "Caisse plein écran — Calcul automatique du poids et du montant",
-        srv_head: "Nos services d'accompagnement pour démarrer dès le 1er jour 🚀",
-        srv_sub: "Nous vous accompagnons sur place à Tlemcen et à distance dans toute l'Algérie pour une transition sans stress.",
+        hero_cap: "⚡ <b>200 DA tomates</b> = 1,818 kg + calcul de monnaie automatique !",
+        srv_eye: "Accompagnement dédié", srv_head: "Nos services pour démarrer dès le 1er jour 🚀",
+        srv_sub: "Nous vous accompagnons sur place à Tlemcen et à distance dans toute l'Algérie.",
         srv1_tag: "📍 Ville de Tlemcen", srv1_title: "Support & Installation sur site",
         srv1_desc: "Pour les commerces situés dans la ville de Tlemcen, nous nous déplaçons directement dans votre magasin.",
         srv1_li1: "✔ Installation complète sur votre PC", srv1_li2: "✔ Configuration imprimante thermique, scanner & tiroir", srv1_li3: "✔ Formation pratique directe pour vous et vos caissiers",
         srv1_btn: "Réserver une visite (Tlemcen)",
         srv2_tag: "📦 Gagnez des jours", srv2_title: "Saisie complète de vos articles",
-        srv2_desc: "Pas le temps de saisir des centaines de produits ? Nous préparons votre catalogue avec prix et codes-barres prêt à vendre.",
+        srv2_desc: "Pas le temps de saisir des centaines de produits ? Nous préparons votre catalogue prêt à vendre.",
         srv2_li1: "✔ Saisie prix d'achat, vente et codes-barres", srv2_li2: "✔ Catégories & sous-unités (carton / pièce)", srv2_li3: "✔ Logiciel livré 100% prêt à encaisser",
         srv2_btn: "Demander la saisie catalogue",
         srv3_tag: "🔄 58 Wilayas — via AnyDesk", srv3_title: "Migration depuis votre ancien logiciel",
-        srv3_desc: "Vous changez de logiciel et craignez de perdre vos articles ou crédits clients ? Nous transférons vos données à distance en sécurité.",
+        srv3_desc: "Vous changez de logiciel et craignez de perdre vos articles ou crédits clients ? Nous transférons vos données à distance.",
         srv3_li1: "✔ Transfert articles, stock, prix & clients", srv3_li2: "✔ À distance via AnyDesk ou RustDesk en direct", srv3_li3: "✔ Sauvegarde complète avant migration",
         srv3_btn: "Migrer mes données à distance",
-        feat_head: "Tout ce dont un commerçant algérien a besoin — sans complexité",
-        feat_sub: "Des outils concrets pensés pour le quotidien réel des supérettes, épiceries et marchands de fruits & légumes.",
+        scr_eye: "Images ultra-rapides WebP", scr_head: "Découvrez l'interface réelle de MadarPOS",
+        scr_sub: "Interface claire et rapide, compatible écran tactile et PC classique en Arabe, Français et Anglais.",
+        feat_eye: "Pensé pour le terrain algérien", feat_head: "Tout ce dont un commerçant a besoin — sans complexité",
+        feat_sub: "Des outils concrets pour le quotidien réel des supérettes, épiceries et primeurs.",
         f1_t: "Balance & Fruits/Légumes", f1_d: "Vendez au kg [F1] ou au montant exact « 200 DA tomates » [F2] avec calcul automatique et support des balances à code-barres.",
         f2_t: "Code-barres fiable & Sous-unités", f2_d: "Le lecteur code-barres fonctionne en clavier AR ou FR sans bug, avec vente au détail (carton → pièce) automatique.",
-        f3_t: "Bénéfice Net & Contrôle Caisse", f3_d: "Suivez votre bénéfice réel après charges et pertes, et contrôlez le tiroir-caisse à chaque clôture de shift.",
-        f4_t: "Inventaire & Rapports d'Inspection", f4_d: "Imprimez vos états de stock, inventaires et Rapports Z sur n'importe quelle imprimante pour vos contrôles commerciaux.",
-        f5_t: "Impression & TVA flexibles", f5_d: "Désactivez l'impression ticket en un clic si vous n'avez pas d'imprimante. TVA à 0% par défaut (activable en option).",
-        f6_t: "Permissions Caissiers & Crédits", f6_d: "12 permissions par employé + limite de remise, suivi complet des crédits clients/fournisseurs, fidélité et sauvegarde USB.",
-        scr_head: "Découvrez l'interface réelle de MadarPOS",
-        scr_sub: "Interface claire et rapide, compatible écran tactile et PC classique en Arabe, Français et Anglais.",
-        prc_head: "Des tarifs clairs adaptés à tous les commerces en Algérie",
+        f3_t: "Bénéfice Net & Contrôle Caisse", f3_d: "Suivez votre bénéfice réel après charges et pertes, et contrôlez le tiroir-caisse à chaque clôture.",
+        f4_t: "Inventaire & Rapports d'Inspection", f4_d: "Imprimez vos états de stock, inventaires et Rapports Z sur n'importe quelle imprimante.",
+        f5_t: "Impression & TVA flexibles", f5_d: "Désactivez l'impression ticket en un clic sans imprimante. TVA à 0% par défaut (activable en option).",
+        f6_t: "Permissions Caissiers & Crédits", f6_d: "12 permissions par employé + limite de remise, suivi complet des crédits, fidélité et sauvegarde USB.",
+        prc_eye: "Tarifs accessibles", prc_head: "Des tarifs clairs adaptés à tous les commerces",
         prc_sub: "Essayez gratuitement d'abord, puis activez votre licence officielle en 1 minute via BaridiMob ou CCP.",
-        p1_name: "Pack Annuel", p1_sub: "Idéal pour démarrer facilement dans un petit commerce", p1_unit: "DA / an",
-        p2_badge: "Le plus choisi ⭐", p2_name: "Pack 3 Ans", p2_sub: "Meilleur rapport qualité/prix + installation à distance offerte", p2_unit: "DA / 3 ans",
-        p3_name: "Pack À Vie (20 ans)", p3_sub: "Payez une seule fois, aucun renouvellement annuel (1 PC)", p3_unit: "DA / unique",
+        p1_name: "Pack Annuel", p1_sub: "Idéal pour démarrer facilement dans un petit commerce", p1_unit: "DA / an", p1_cent: "450 000 centimes",
+        p2_badge: "Le plus choisi ⭐", p2_name: "Pack 3 Ans", p2_sub: "Meilleur rapport qualité/prix + installation à distance offerte", p2_unit: "DA / 3 ans", p2_cent: "600 000 centimes (Économisez 7 500 DA !)",
+        p3_badge: "Meilleure offre 👑", p3_name: "Pack À Vie (20 ans)", p3_sub: "Payez une seule fois, zéro renouvellement (1 PC)", p3_unit: "DA / unique", p3_cent: "780 000 centimes seulement",
         p_all_feat: "✔ Toutes les fonctionnalités incluses à 100%", p_offline: "✔ Fonctionne hors-ligne (Win 7 / 10 / 11)",
         p_support: "✔ Support WhatsApp + 7 vidéos de formation", p1_remote: "➕ Installation à distance AnyDesk en option",
         p2_bonus: "✔ Installation & config imprimante à distance OFFERTE 🎁", p_updates: "✔ Mises à jour v2.x & support prioritaire",
-        p2_save: "✔ Économisez ~30% vs abonnement annuel", p3_mig: "✔ Priorité migration & saisie catalogue",
-        p3_once: "✔ Zéro frais annuel par la suite", p_btn: "Commander sur WhatsApp", p2_btn: "Choisir le Pack 3 Ans",
+        p2_save: "✔ Moins de 2 000 DA par an !", p3_mig: "✔ Priorité migration & saisie catalogue",
+        p3_once: "✔ Zéro frais annuel par la suite", p_btn: "Commander sur WhatsApp", p2_btn: "Choisir le Pack 3 Ans", p3_btn: "Choisir le Pack À Vie",
         pay_bar: "💳 <strong>Paiement :</strong> BaridiMob (activation immédiate) • CCP • Espèces lors de l'installation directe à Tlemcen.<br />🛠️ <strong>Services en option :</strong> Visite sur site à Tlemcen • Saisie du catalogue produits • Migration depuis votre ancien logiciel via AnyDesk.",
-        vid_head: "Formation vidéo complète sur YouTube (7 épisodes)",
-        vid_sub: "Regardez MadarPOS en action étape par étape avant même de l'installer.",
+        vid_eye: "Formation vidéo", vid_head: "Formation complète sur YouTube (7 épisodes)",
+        vid_sub: "Cliquez sur n'importe quel épisode pour le regarder instantanément.",
         yt_all: "▶️ Voir la chaîne officielle YouTube @MadarPOS",
         res_t: "🤝 Vous vendez du matériel POS ou réparez des PC ? Devenez revendeur !",
-        res_d: "Gagnez jusqu'à 35% de commission sur chaque licence vendue dans votre wilaya, avec identifiant vendeur intégré et activation instantanée.",
+        res_d: "Gagnez jusqu'à 35% de commission sur chaque licence vendue dans votre wilaya, avec identifiant vendeur intégré.",
         res_btn: "Rejoindre le réseau revendeurs",
         faq_head: "Questions fréquentes",
         q1: "MadarPOS nécessite-t-il Internet ou un PC récent ?",
         a1: "Non ! Il fonctionne 100% hors-ligne et tourne de manière fluide même sur d'anciens PC Windows 7 SP1, Windows 10 et Windows 11.",
         q2: "J'ai un ancien logiciel avec mes produits, puis-je migrer sans rien perdre ?",
-        a2: "Oui ! Nous effectuons la migration à distance via AnyDesk ou RustDesk dans les 58 wilayas pour transférer vos produits, prix et clients en toute sécurité.",
+        a2: "Oui ! Nous effectuons la migration à distance via AnyDesk ou RustDesk dans les 58 wilayas en toute sécurité.",
         q3: "Mon magasin est à Tlemcen, vous déplacez-vous sur place ?",
-        a3: "Oui ! Nous proposons le support et l'installation directe sur site dans la ville de Tlemcen (PC, imprimante, code-barres, formation).",
+        a3: "Oui ! Nous proposons le support et l'installation directe sur site dans la ville de Tlemcen.",
         q4: "Comment se passe l'activation ?",
         a4: "Testez gratuitement. Ensuite envoyez le reçu BaridiMob/CCP + le code machine (HWID) sur WhatsApp et recevez votre clé officielle en quelques minutes.",
-        float_wa: "WhatsApp Direct"
+        float_wa: 'WhatsApp : <span dir="ltr" style="unicode-bidi:isolate;">0553 37 85 62</span>'
       }
     };
 
@@ -694,6 +757,23 @@
         btn.classList.add('active');
         galleryImg.src = btn.dataset.img;
         updateActiveCaption();
+      });
+    });
+
+    // YouTube Lite Facade (loads zero iframe until user clicks!)
+    const ytStage = document.getElementById('ytStage');
+    function loadYouTube(vid) {
+      ytStage.dataset.vid = vid;
+      ytStage.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1&rel=0" title="MadarPOS Tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+    ytStage.addEventListener('click', () => {
+      if (!ytStage.querySelector('iframe')) loadYouTube(ytStage.dataset.vid);
+    });
+    document.querySelectorAll('#epList .ep-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#epList .ep-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadYouTube(btn.dataset.vid);
       });
     });
   </script>
