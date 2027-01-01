@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://gfht665-cmyk.github.io/MadarPOS/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ar-DZ" href="https://gfht665-cmyk.github.io/MadarPOS/" />
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://gfht665-cmyk.github.io/MadarPOS/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gfht665-cmyk.github.io/MadarPOS/" />
+    <image:image>
+      <image:loc>https://gfht665-cmyk.github.io/MadarPOS/og-cover.jpg</image:loc>
+      <image:title>MadarPOS v2.2 — برنامج الكاشير وتسيير المحلات والسوبيريت والخضارين في الجزائر بدون إنترنت</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://gfht665-cmyk.github.io/MadarPOS/assets_webp/ep02_pos_change.webp</image:loc>
+      <image:title>واجهة نقطة البيع وحساب الصرف السريع في MadarPOS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://gfht665-cmyk.github.io/MadarPOS/assets_webp/ep02_pos_produce.webp</image:loc>
+      <image:title>بيع الخضر والفواكه بالوزن وبالمبلغ 200 دج طماطم في MadarPOS</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gfht665-cmyk.github.io/MadarPOS/fr/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar-DZ" href="https://gfht665-cmyk.github.io/MadarPOS/" />
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://gfht665-cmyk.github.io/MadarPOS/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gfht665-cmyk.github.io/MadarPOS/" />
+    <image:image>
+      <image:loc>https://gfht665-cmyk.github.io/MadarPOS/og-cover.jpg</image:loc>
+      <image:title>MadarPOS v2.2 — Logiciel de caisse POS hors-ligne pour supérettes et primeurs en Algérie</image:title>
+    </image:image>
+  </url>
+</urlset>

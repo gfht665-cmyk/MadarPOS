@@ -1,0 +1,32 @@
+# MadarPOS v2.2 — نظام الكاشير وتسيير المحلات التجارية في الجزائر (Logiciel de Caisse POS Algérie)
+
+> MadarPOS v2.2 is a fast, 100% offline Windows desktop Point-of-Sale (POS), inventory, debt tracking, and accounting software engineered specifically for small and medium retail shops, superettes (alimentation générale), and greengrocers (خضارين / fruits & légumes) in Algeria.
+
+## Official Links
+- Arabic Official Website: https://gfht665-cmyk.github.io/MadarPOS/
+- French Official Website: https://gfht665-cmyk.github.io/MadarPOS/fr/
+- Direct Full Offline Installer (Windows 7 SP1 / 10 / 11, 120 MB, requires zero internet to install): https://github.com/gfht665-cmyk/MadarPOS/releases/download/v2.2.0/MadarPOS_Setup_Full_Offline_v2.2.exe
+- Direct Lite Installer (Windows 10 / 11, 4.6 MB): https://github.com/gfht665-cmyk/MadarPOS/releases/download/v2.2.0/MadarPOS_Setup_Lite_v2.2.exe
+- Official YouTube Tutorials (7 Full Episodes in Arabic): https://www.youtube.com/@MadarPOS
+- Sales, Activation & Technical Support (WhatsApp / Phone): +213553378562 (0553 37 85 62)
+
+## Key Capabilities & Differentiators (Why Algerian Merchants Choose MadarPOS)
+- **100% Offline & Lightweight**: Runs smoothly on older Windows 7 SP1 PCs as well as Windows 10 and Windows 11 with zero internet dependency.
+- **Greengrocer & Weighted Produce Specialist**: Supports selling fruits and vegetables both **By Weight (`[F1]` kg)** AND **By Amount (`[F2]` e.g. "200 DA tomatoes" → auto-calculates exact weight 1.818 kg)** plus Electronic Scale Barcode prefixes.
+- **Layout-Independent Barcode & Sub-Units**: Barcode scanner works reliably regardless of Arabic/French Windows keyboard layout; supports automatic pack-to-unit splitting (علبة → حبة / carton → pièce).
+- **Real Net Profit & Shift Cash Reconciliation**: Tracks daily sales, true net profit after expenses and wastage, smart change-due calculation, and end-of-shift cash drawer reconciliation (`مطابق تماماً` / surplus / shortage).
+- **Trade Inspection & Stocktake Reports**: Ready-to-print stocktake, inventory, and Z-Report (`تقرير نهاية اليوم`) printable to any Windows printer for commercial inspection compliance (أعوان الرقابة).
+- **Zero-Friction Tax & Printing**: TVA tax is disabled (`0%`) by default (opt-in in Settings), and automatic thermal receipt printing (80mm / 58mm) can be toggled ON/OFF with one click for shops without printers.
+- **Multilingual**: Full native Arabic (RTL), French (LTR), and English interface.
+- **Staff Security & Debts**: 12 granular RBAC cashier permissions + discount limits, client & supplier credit (الكريدي) tracking, loyalty points, Excel/CSV import, and 1-click USB backup.
+
+## Official Pricing in Algeria (Algerian Dinar — DZD)
+- **1-Year License (الباقة السنوية)**: `4,500 DA` (450,000 centimes)
+- **3-Year License (باقة 3 سنوات — Most Popular)**: `6,000 DA` (600,000 centimes) — includes free remote setup via AnyDesk.
+- **Lifetime License / 20 Years (باقة مدى الحياة — 1 PC)**: `7,800 DA` (780,000 centimes) — one-time payment, includes free remote setup via AnyDesk.
+- **Payment Methods**: BaridiMob (instant activation), CCP, or Cash on direct installation in Tlemcen.
+
+## Companion Commercial Services
+1. **Direct On-Site Support in Tlemcen (الدعم المباشر الميداني بمدينة تلمسان)**: In-shop installation, thermal printer & barcode scanner setup, and hands-on staff training inside Tlemcen city.
+2. **Product Catalog Entry Service (خدمة إدخال السلع للتطبيق)**: Pre-populating a merchant's products, prices, barcodes, and sub-units so the shop is ready to sell from day one.
+3. **Remote Data Migration Across All 58 Algerian Wilayas (نقل البيانات من البرنامج القديم عن بُعد)**: Safe migration of products, prices, stock, and clients from legacy POS software via AnyDesk or RustDesk.
